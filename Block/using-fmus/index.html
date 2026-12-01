@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        <meta name="author" content="Karlsruhe Institute of Technology (KIT), Institute for Automation and Applied Informatics (IAI)">
+        <link rel="canonical" href="https://kit-iai-proof.github.io/Block/using-fmus/">
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>Using FMUs - PROOF – PROcess Orchestration Framework</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">PROOF – PROcess Orchestration Framework</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Getting Started</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../GettingStarted/installation/" class="dropdown-item">Installation & Setup</a>
+</li>
+                                    
+<li>
+    <a href="../../GettingStarted/tutorial/" class="dropdown-item">Tutorial & Demo Workflows</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Workflows</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../Workflow/proof-workflows/" class="dropdown-item">Workflow Structure</a>
+</li>
+                                    
+<li>
+    <a href="../../UI/creating-workflows/" class="dropdown-item">Creating Workflows</a>
+</li>
+                                    
+<li>
+    <a href="../../Workflow/monitoring-executions/" class="dropdown-item">Monitoring Workflows</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Blocks</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../overview/" class="dropdown-item">Introduction</a>
+</li>
+                                    
+<li>
+    <a href="../../UI/using-proof-blocks/" class="dropdown-item">Using Blocks</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active" aria-current="page">Using FMUs</a>
+</li>
+                                    
+<li>
+    <a href="../creating-new-templates/" class="dropdown-item">Creating new Templates</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">UI</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../UI/creating-workflows/" class="dropdown-item">Creating Workflows</a>
+</li>
+                                    
+<li>
+    <a href="../../Workflow/monitoring-executions/" class="dropdown-item">Monitoring Workflows</a>
+</li>
+                                    
+<li>
+    <a href="../../UI/configs/" class="dropdown-item">Configuration</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../faq/" class="nav-link">FAQ</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">About</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../About/about/" class="dropdown-item">About</a>
+</li>
+                                    
+<li>
+    <a href="../../About/release-notes/" class="dropdown-item">Release Notes</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../../UI/using-proof-blocks/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../creating-new-templates/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                            <li class="nav-item dropdown">
+                              <button id="theme-menu" aria-expanded="false" data-bs-toggle="dropdown" data-bs-display="static" aria-label="Toggle theme" class="nav-link dropdown-toggle">
+                                <i class="fa-solid fa-circle-half-stroke fa-fw"></i>
+                                <span class="d-lg-none ms-2">Toggle theme</span>
+                              </button>
+                              <ul class="dropdown-menu dropdown-menu-end">
+                                <li>
+                                  <button class="dropdown-item d-flex align-items-center" data-bs-theme-value="light" aria-pressed="true">
+                                    <i class="fa-solid fa-sun fa-fw"></i>
+                                    <span class="ms-2">Light</span>
+                                    <i class="fa-solid fa-check ms-auto"></i>
+                                  </button>
+                                </li>
+                                <li>
+                                  <button class="dropdown-item d-flex align-items-center" data-bs-theme-value="dark" aria-pressed="false">
+                                    <i class="fa-solid fa-moon fa-fw"></i>
+                                    <span class="ms-2">Dark</span>
+                                    <i class="fa-solid fa-check ms-auto d-none"></i>
+                                  </button>
+                                </li>
+                                <li>
+                                  <button class="dropdown-item d-flex align-items-center" data-bs-theme-value="auto" aria-pressed="false">
+                                    <i class="fa-solid fa-circle-half-stroke fa-fw"></i>
+                                    <span class="ms-2">Auto</span>
+                                    <i class="fa-solid fa-check ms-auto d-none"></i>
+                                  </button>
+                                </li>
+                              </ul>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <script src="../../js/darkmode.js"></script>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#using-fmus-in-proof" class="nav-link">Using FMUs in PROOF</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#how-proof-executes-fmus" class="nav-link">How PROOF executes FMUs</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#prerequisites" class="nav-link">Prerequisites</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#the-fmu-runner-blocks" class="nav-link">The FMU Runner Blocks</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#telling-proof-where-files-live" class="nav-link">Telling PROOF where files live</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#single-fmu-runner" class="nav-link">Single FMU Runner</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#config-fmu-runner" class="nav-link">Config FMU Runner</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#dedicated-fmu-template" class="nav-link">Dedicated FMU template</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#input-value-scheduling-fmu_input_values" class="nav-link">Input value scheduling (fmu_input_values)</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#bringing-your-own-fmu" class="nav-link">Bringing your own FMU</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#troubleshooting" class="nav-link">Troubleshooting</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#see-also" class="nav-link">See also</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="using-fmus-in-proof">Using FMUs in PROOF<a class="headerlink" href="#using-fmus-in-proof" title="Permanent link">&para;</a></h1>
+<p><a href="https://fmi-standard.org/">Functional Mock-up Units (FMUs)</a> are a standardized format for packaging and
+sharing simulation models. In PROOF, an FMU is treated as just another kind of <em>executable</em> that can be wrapped
+into a <em>Block</em> and connected into a <em>Workflow</em>.</p>
+<p>This guide explains how FMU <em>Blocks</em> work, how to configure them, how to bring your own FMU into PROOF, and
+how to troubleshoot common issues.</p>
+<hr />
+<h2 id="how-proof-executes-fmus">How PROOF executes FMUs<a class="headerlink" href="#how-proof-executes-fmus" title="Permanent link">&para;</a></h2>
+<p>FMU <em>Blocks</em> run inside a Python worker image that ships the <a href="https://github.com/CATIA-Systems/FMPy/"><code>fmpy</code></a>
+FMU library. A wrapper (<code>BaseFmuRunner</code>) is responsible for:</p>
+<ol>
+<li><strong>Loading</strong> your FMU, either from a <em>configuration file</em> (Config FMU Runner), from a directly specified
+   path (Single FMU Runner), or from a pre-built template dedicated to that FMU.</li>
+<li><strong>Applying</strong> static parameters and streaming inputs before/during each PROOF step.</li>
+<li><strong>Stepping</strong> the FMU by a configured time step (<code>fmu_step_size</code>).</li>
+<li><strong>Emitting</strong> results as structured output: a JSON string (<code>fmu_output_json</code>), a CSV string (<code>fmu_output_csv</code>),
+   and one attribute per FMU output variable so you can connect it to downstream <em>Blocks</em>.</li>
+</ol>
+<hr />
+<h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
+<p>FMU <em>Blocks</em> require a worker image that includes the <code>fmpy</code> package. Use a <code>-fmpy</code> image variant, for example:</p>
+<ul>
+<li><code>ghcr.io/kit-iai-proof/proof-worker-python:1.4.0-fmpy</code></li>
+</ul>
+<p>Some FMUs additionally depend on system libraries that are not part of the standard worker image. For example,
+EnergyPlus-based FMUs require <code>libx11</code>. For such cases a variant that bundles the extra system libraries is
+provided:</p>
+<ul>
+<li><code>ghcr.io/kit-iai-proof/proof-worker-python:1.4.0-fmpy-libx11</code></li>
+</ul>
+<p>All published <code>proof-worker-python</code> images and their available versions (tags) can be browsed on the GitHub
+Container Registry: <a href="https://github.com/orgs/KIT-IAI-PROOF/packages/container/package/proof-worker-python">https://github.com/orgs/KIT-IAI-PROOF/packages/container/package/proof-worker-python</a>.</p>
+<blockquote>
+<p>The <code>&lt;version&gt;-&lt;package-list&gt;</code> image naming scheme is described in the
+<a href="../../GettingStarted/installation/#the-image-naming-scheme">Installation &amp; Setup</a> guide and in the
+<a href="../../faq/#which-docker-images-can-be-used-in-block-templates">FAQ</a>.</p>
+</blockquote>
+<h3 id="if-your-fmu-has-additional-requirements">If your FMU has additional requirements<a class="headerlink" href="#if-your-fmu-has-additional-requirements" title="Permanent link">&para;</a></h3>
+<p>If your FMU needs dependencies (libraries, solvers, native tools) that are not covered by a provided image
+variant (<code>-fmpy</code>, <code>-fmpy-libx11</code>, ...), you can <strong>build your own worker image</strong> based on the standard PROOF worker
+image and add the required packages. See <a href="../../CustomImages/custom-images/">Custom Images</a> for how to build and
+use a custom worker image.</p>
+<hr />
+<h2 id="the-fmu-runner-blocks">The FMU Runner Blocks<a class="headerlink" href="#the-fmu-runner-blocks" title="Permanent link">&para;</a></h2>
+<p>PROOF provides three ways to run an FMU, all built on the same <code>BaseFmuRunner</code> wrapper. They differ in
+<em>how the FMU and its variables are configured</em>:</p>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Configuration source</th>
+<th>Best for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Single FMU Runner</strong></td>
+<td>Everything is set directly as input parameters on the block itself</td>
+<td>A self-contained FMU with explicit inputs, outputs, step size and license</td>
+</tr>
+<tr>
+<td><strong>Config FMU Runner</strong></td>
+<td>The same settings live in a JSON config file (e.g. <code>facility_param.json</code>) shared by many FMUs</td>
+<td>Reusing one parameter file across multiple FMU blocks / workflows</td>
+</tr>
+<tr>
+<td><strong>Dedicated FMU template</strong></td>
+<td>A template pre-built for exactly one FMU, exposing its variables as friendly, typed inputs/outputs</td>
+<td>A specific, fixed FMU used repeatedly (e.g. the EBM-FMU building blocks)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Both the <strong>Single FMU Runner</strong> and the <strong>Config FMU Runner</strong> exist in <strong>two variants</strong>: one <strong>with streaming
+inputs</strong> (the FMU receives new input values each PROOF step) and one <strong>without inputs</strong> (the <strong>"- no input"</strong>
+variant, for FMUs that only use static parameters). The "no input" variant simply omits the <code>fmu_input_values</code>
+input (and, for the Single runner, <code>fmu_input_list</code>).</p>
+</blockquote>
+<p>In every case the block ultimately exports a JSON and a CSV result string, which you typically feed into the <em>csv_column_selector block</em> to extract individual result columns and continue working with them downstream or into <em>FileWriter blocks</em> to persist results, (see the
+<a href="../../GettingStarted/tutorial/#fmu-functional-mock-up-unit-demo-workflows-version-140">FMU demo workflows</a>).</p>
+<hr />
+<h2 id="telling-proof-where-files-live">Telling PROOF where files live<a class="headerlink" href="#telling-proof-where-files-live" title="Permanent link">&para;</a></h2>
+<p>FMU <em>Blocks</em> look for the file references (the config file, the <code>.fmu</code> file, license files) in this order:</p>
+<ol>
+<li><strong>[recommended]</strong> Inside the <strong><code>userdata</code></strong> directory of your PROOF environment (e.g. <code>proof-environment/userdata/fmus/adder.fmu</code>),</li>
+<li>As a fallback inside the <strong><code>Attachment/&lt;attachment-id&gt;</code></strong> folder where the model file is located.</li>
+</ol>
+<hr />
+<h2 id="single-fmu-runner">Single FMU Runner<a class="headerlink" href="#single-fmu-runner" title="Permanent link">&para;</a></h2>
+<p>The <strong>Single FMU Runner</strong> block configures the FMU entirely via its input parameters (no config JSON required).
+This section documents the <strong>with-inputs</strong> variant; the <strong>"Single FMU Runner - no input"</strong> variant is identical
+except that it drops <code>fmu_input_list</code> and <code>fmu_input_values</code> (it runs the FMU with static parameters only):</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fmu_file_path</code></td>
+<td><code>STRING</code></td>
+<td>yes</td>
+<td>Path to the <code>.fmu</code> file, e.g. <code>fmus/adder.fmu</code></td>
+</tr>
+<tr>
+<td><code>fmu_parameter_dict</code></td>
+<td><code>STRING</code></td>
+<td>no</td>
+<td>Static parameter dictionary, e.g. <code>{"x": 0, "y": 1}</code></td>
+</tr>
+<tr>
+<td><code>fmu_input_list</code></td>
+<td><code>STRING</code></td>
+<td>yes</td>
+<td>Streaming input variables: a list <code>["x", "y"]</code> or a dict with start values <code>{"x": 0, "y": 1}</code></td>
+</tr>
+<tr>
+<td><code>fmu_output_list</code></td>
+<td><code>STRING</code></td>
+<td>no</td>
+<td>Output variables, e.g. <code>["sum"]</code>. If omitted, no per-variable attributes are published.</td>
+</tr>
+<tr>
+<td><code>fmu_step_size</code></td>
+<td><code>FLOAT</code></td>
+<td>no</td>
+<td>FMU time step (default <code>15</code> (assuming <em>minutes</em> as fmu time step)) depending on the step size of the fmu</td>
+</tr>
+<tr>
+<td><code>fmu_output_interval</code></td>
+<td><code>FLOAT</code></td>
+<td>no</td>
+<td>Output sampling interval (<code>&lt;= fmu_step_size</code>, default <code>fmu_step_size</code>)</td>
+</tr>
+<tr>
+<td><code>license_file_name</code></td>
+<td><code>FILE_NAME</code></td>
+<td>no</td>
+<td>License file required to run the FMU</td>
+</tr>
+<tr>
+<td><code>fmu_input_values</code></td>
+<td><code>STRING</code></td>
+<td>yes (EXECUTE)</td>
+<td>Schedule of input values (see <a href="#input-value-scheduling">Input value scheduling</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>Its outputs are <code>fmu_output_json</code> and <code>fmu_output_csv</code>.</p>
+<hr />
+<h2 id="config-fmu-runner">Config FMU Runner<a class="headerlink" href="#config-fmu-runner" title="Permanent link">&para;</a></h2>
+<p>The <strong>Config FMU Runner</strong> block reads the same kind of settings from a JSON file instead of block inputs. This
+section documents the <strong>with-inputs</strong> variant; the <strong>"Config FMU Runner - no input"</strong> variant is identical except
+that it drops the <code>fmu_input_values</code> input (the FMU's streaming inputs are then supplied by the start values in
+<code>input_dict</code>). Its input parameters are:</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>config_file_name</code></td>
+<td><code>FILE_NAME</code></td>
+<td>yes</td>
+<td>Name of the JSON config file (default <code>facility_param.json</code>)</td>
+</tr>
+<tr>
+<td><code>fmu_name</code></td>
+<td><code>STRING</code></td>
+<td>yes</td>
+<td>Key of the FMU entry <strong>inside</strong> the config JSON</td>
+</tr>
+<tr>
+<td><code>fmu_step_size</code></td>
+<td><code>FLOAT</code></td>
+<td>no</td>
+<td>Duration of each FMU time step (default <code>15</code>; typically <em>minutes</em> or <em>seconds</em> depending on the FMU). Alternatively set via the config file <code>metadata.fmu_step_size</code>.</td>
+</tr>
+<tr>
+<td><code>fmu_output_interval</code></td>
+<td><code>FLOAT</code></td>
+<td>no</td>
+<td>Output sampling interval. Must be <code>&lt;= fmu_step_size</code>. Defaults to <code>fmu_step_size</code>. Smaller values produce more output rows per PROOF step.</td>
+</tr>
+<tr>
+<td><code>fmu_input_values</code></td>
+<td><code>STRING</code></td>
+<td>yes (EXECUTE)</td>
+<td>Schedule of input values for the current PROOF step (see <a href="#input-value-scheduling">Input value scheduling</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>Its outputs are <code>fmu_output_json</code> (results as a JSON string) and <code>fmu_output_csv</code> (results as a CSV string).</p>
+<h3 id="the-configuration-file-format">The configuration file format<a class="headerlink" href="#the-configuration-file-format" title="Permanent link">&para;</a></h3>
+<p><code>facility_param.json</code> maps each FMU <em>name</em> to an object holding the FMU's parameters, inputs, outputs and
+metadata. The keys are read by the block:</p>
+<pre><code class="language-json">{
+  &quot;Adder&quot;: {
+    &quot;parameter_dict&quot;: {},
+    &quot;input_dict&quot;: [&quot;input_1&quot;, &quot;input_2&quot;, &quot;input_3&quot;],
+    &quot;output_list&quot;: [&quot;sum&quot;],
+    &quot;metadata&quot;: {
+      &quot;fmu_directory&quot;: &quot;fmus/adder.fmu&quot;,
+      &quot;fmu_step_size&quot;: 1
+    }
+  }
+}
+</code></pre>
+<p>Field semantics:</p>
+<ul>
+<li><strong><code>parameter_dict</code></strong> — static (start) values applied at initialization, e.g. <code>{"Q_HP_max": 1e6}</code>.
+  Set to <code>{}</code> if the FMU has no static parameters.</li>
+<li><strong><code>input_dict</code></strong> — the streaming input variables: a list of variable names (<code>["input_1", "input_2"]</code>) or,
+  to also provide start values, a dict like <code>{"input_1": 0, "input_2": 0}</code>.</li>
+<li><strong><code>output_list</code></strong> — the output variables to record, e.g. <code>["sum"]</code>.</li>
+<li><strong><code>metadata.fmu_directory</code></strong> — path to the <code>.fmu</code> file (relative to <code>userdata</code>/<code>Attachment</code>).</li>
+<li><strong><code>metadata.fmu_step_size</code></strong> <em>(optional)</em> — per-FMU step size; overrides the block default of <code>15</code>.</li>
+<li><strong><code>metadata.License</code></strong> <em>(optional)</em> — path to a license file required by commercial FMUs.</li>
+</ul>
+<blockquote>
+<p>When a block input parameter is provided for a value, the block input parameter takes precedence over the config file
+(e.g. <code>fmu_file_path</code> overrides <code>metadata.fmu_directory</code>, and <code>fmu_step_size</code> overrides
+<code>metadata.fmu_step_size</code>).</p>
+</blockquote>
+<hr />
+<h2 id="dedicated-fmu-template">Dedicated FMU template<a class="headerlink" href="#dedicated-fmu-template" title="Permanent link">&para;</a></h2>
+<p>For a specific, fixed FMU you can create a <strong>template dedicated to exactly that one FMU</strong>. Here the FMU's raw
+variable names are wrapped into friendly, typed block inputs/outputs, and <code>fmu_file_path</code> is already set to the
+FMU's file. There is no configuration file and no manual in-/output lists — the template is ready to be used as a block in a
+workflow.</p>
+<p>The <em>EBM-FMU</em> workflow is the typical example (see the
+<a href="../../GettingStarted/tutorial/#ebm-with-fmus">EBM with FMUs</a> demo workflow). It provides one template per
+building component, for example the <strong>3. Building FMU</strong> template exposes the <em>Building.fmu</em>:</p>
+<table>
+<thead>
+<tr>
+<th>Block input</th>
+<th>Type</th>
+<th>Phase</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fmu_file_path</code></td>
+<td><code>STRING</code></td>
+<td>INIT</td>
+<td>Path to the FMU file (default <code>Building.fmu</code>)</td>
+</tr>
+<tr>
+<td><code>initial_indoor_temp</code></td>
+<td><code>FLOAT</code></td>
+<td>INIT</td>
+<td>Initial indoor temperature in °C</td>
+</tr>
+<tr>
+<td><code>p_hvac</code></td>
+<td><code>FLOAT</code></td>
+<td>EXECUTE</td>
+<td>HVAC power</td>
+</tr>
+<tr>
+<td><code>outdoor_temp</code></td>
+<td><code>FLOAT</code></td>
+<td>EXECUTE</td>
+<td>Outdoor temperature in °C</td>
+</tr>
+</tbody>
+</table>
+<p>and produces a single block output <code>indoor_temp</code>. Similar templates exist for the data feeder
+(<em>1. DataFeeder FMU</em>), solar generator (<em>2. StaticGenerator FMU</em>) and controller (<em>4. Controller FMU</em>).</p>
+<p>To build such a template for your own FMU, orient on the model file implementations of saif templates: implement a small wrapper (subclassing
+the <code>FmuBaseRunner</code>), register the FMU's variables as block inputs/outputs, and add the <code>.fmu</code> in the attachment-id folder.</p>
+<hr />
+<h2 id="input-value-scheduling-fmu_input_values">Input value scheduling (<code>fmu_input_values</code>)<a class="headerlink" href="#input-value-scheduling-fmu_input_values" title="Permanent link">&para;</a></h2>
+<p><code>fmu_input_values</code> provides the values the FMU should use during the PROOF step. Any variable declared in
+<code>input_dict</code> (Config FMU Runner) or <code>fmu_input_list</code> (Single FMU Runner) may appear.</p>
+<ul>
+<li><strong>Flat list for a single input</strong>: <code>'[10, 20, 30]'</code></li>
+<li><strong>List of lists for multiple inputs</strong>: <code>'[[10, 5], [20, 6], [30, 7]]'</code> — one entry per <code>fmu_step_size</code>
+  interval, in the order the variables were declared.</li>
+<li><strong>FMI 3.0 array values are space-separated</strong> within an entry.</li>
+<li>Leave it empty to fall back to the configured input start values.</li>
+</ul>
+<p>When using the block in a workflow, you typically connect the runtime input values from a <em>FileReader</em> or
+another <em>Block</em> (see the <a href="../../GettingStarted/tutorial/#configfmurunner-workflow">ConfigFmuRunner</a> and
+<a href="../../GettingStarted/tutorial/#singlefmurunner-workflow">SingleFmuRunner</a> demo workflows).</p>
+<hr />
+<h2 id="bringing-your-own-fmu">Bringing your own FMU<a class="headerlink" href="#bringing-your-own-fmu" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Copy your <code>.fmu</code> into the environment</strong>, e.g. <code>proof-environment/data/userdata/fmus/adder.fmu</code>.</li>
+<li><strong>Choose how to run it</strong>:</li>
+<li>Use <strong>Single FMU Runner</strong> and set <code>fmu_file_path</code> to the file and declare inputs/outputs directly, <strong>or</strong></li>
+<li>Use <strong>Config FMU Runner</strong> and add an entry to <code>facility_param.json</code> (in <code>userdata</code>) with the required
+     <code>parameter_dict</code> / <code>input_dict</code> / <code>output_list</code> / <code>metadata.fmu_directory</code> keys, then set <code>fmu_name</code> to
+     that entry, <strong>or</strong></li>
+<li>Use (or create) a <strong>dedicated FMU template</strong> for exactly that FMU (see
+     <a href="#dedicated-fmu-template">Dedicated FMU template</a>).</li>
+<li><strong>Ensure the variable names you use match the FMU's model variables</strong> (the block looks them up in the FMU's
+   model description; any unknown variable is skipped with a warning).</li>
+<li><strong>For commercial FMUs</strong>, provide a license file either via <code>license_file_name</code> (Single FMU Runner) or
+   <code>metadata.License</code> in the config file.</li>
+<li><strong>Run and monitor</strong> the workflow, then use the <code>fmu_output_json</code> / <code>fmu_output_csv</code> outputs (e.g. with <em>csv_column_selector</em> and/or
+   <em>FileWriter</em> blocks) to use the values downstream or persist the results.</li>
+</ol>
+<hr />
+<h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong><code>ModuleNotFoundError: No module named 'fmpy'</code></strong> — the block is running in a worker image without <code>fmpy</code>.
+  Use a <code>-fmpy</code> image variant such as <code>ghcr.io/kit-iai-proof/proof-worker-python:1.4.0-fmpy</code>.</li>
+<li><strong><code>FMU name '&lt;name&gt;' not found in configuration file</code></strong> — the <code>fmu_name</code> doesn't match a key in
+  <code>facility_param.json</code>. Check casing and that the config file is found in <code>userdata</code>.</li>
+<li><strong><code>Please provide the fmu file path ... is not a file</code></strong> — <code>fmu_file_path</code> / <code>metadata.fmu_directory</code> is wrong
+  or the file isn't in <code>userdata</code>/<code>Attachment</code>/<code>&lt;attachment-id&gt;</code>.</li>
+<li><strong>Unknown variables skipped</strong> — the model variable name in <code>input_dict</code>/<code>output_list</code> doesn't match the FMU.
+  Inspect the FMU's <code>modelDescription.xml</code> for the correct variable names.</li>
+<li><strong>Executions that take long per step</strong> (e.g. complex FMU models) may time out — increase the block's
+  timeout/step setting in the workflow configuration (see
+  <a href="../../UI/creating-workflows/">Creating Workflows</a> and the <a href="../../faq/#troubleshooting">FAQ</a>).</li>
+</ul>
+<hr />
+<h2 id="see-also">See also<a class="headerlink" href="#see-also" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../../GettingStarted/tutorial/#fmu-functional-mock-up-unit-demo-workflows-version-140">Tutorial &amp; Demo Workflows</a>
+  — EBM, Config and Single FMU demo workflows</li>
+<li><a href="../overview/">Block Overview</a> — what Blocks and Templates are</li>
+<li><a href="../creating-new-templates/">Creating new Block Templates</a> — how to build your own wrapper-driven blocks</li>
+<li><a href="../../GettingStarted/installation/#the-image-naming-scheme">Installation &amp; Setup</a> — worker image naming scheme</li>
+<li><a href="../../faq/">FAQ</a> — supported Docker images and general troubleshooting</li>
+</ul></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+                <p>(c) 2025-2026 Karlsruhe Institute of Technology (KIT), Institute for Automation and Applied Informatics (IAI)</p>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>
