@@ -74,13 +74,10 @@ In every case the block ultimately exports a JSON and a CSV result string, which
 
 ## Telling PROOF where files live
 
-FMU *Blocks* resolve file references (the config file, the `.fmu` file, license files) in this order:
+FMU *Blocks* look for the file references (the config file, the `.fmu` file, license files) in this order:
 
-1. Inside the **`userdata`** directory of your PROOF environment, or
-2. Inside the **`Attachment`** folder shipped with the wrapper as a fallback.
-
-So you can either place your files in `userdata` (recommended, e.g. `fmus/adder.fmu`) or rely on the
-attachments bundled with the block/program.
+1. **[recommended]** Inside the **`userdata`** directory of your PROOF environment (e.g. `proof-environment/userdata/fmus/adder.fmu`),
+2. As a fallback inside the **`Attachment/<attachment-id>`** folder where the model file is located.
 
 ---
 
