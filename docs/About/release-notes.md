@@ -1,5 +1,17 @@
 # Release Notes
 
+## Version 1.4.3
+
+### New Features
+- **Execution Label Placeholder**: `%EXEC_LABEL` can be used in the worker logging directory next to `%EXEC_ID`
+
+### Bug Fixes & Improvements
+- **Step-Based Duration**: Onyl positive duration is allowed. Defaults to 1000 ms.
+- **Docker Compose File**: Rename `docker-compose.prod.yaml` to `controlPROOF`. 
+- **Component Versions**: Orchestrator image updated to 1.4.3.
+
+---
+
 ## Version 1.4.0
 
 ### New Features
