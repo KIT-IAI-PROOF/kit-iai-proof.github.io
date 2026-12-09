@@ -57,19 +57,21 @@ PROOF supports a variety of data types for inputs and outputs:
 
 - **Primitive Types**: STRING, FLOAT, INTEGER
 - **Array Types** (Version 1.3.0+): STRING_ARRAY, INTEGER_ARRAY, FLOAT_ARRAY, OBJECT_ARRAY
-  - Array types enable handling of multiple values in a single input/output
-  - Useful for batch processing and complex data structures
+    - Array types enable handling of multiple values in a single input/output
+    - Useful for batch processing and complex data structures
 - **File Types** (Version 1.3.0+): FILE_NAME
-  - FILE_NAME type supports file parameter handling
-  - Enables workflows to work with file references and paths
+    - FILE_NAME type supports file parameter handling
+    - Enables workflows to work with file references and paths
 
 ### Input Configuration Fields (Version 1.3.0+)
 
 **startValue Field**:
+
 - Provides the initial value for inputs that participate in feedback loops
 - Enables proper initialization of feedback loops in iterative workflows
 
 **defaultValue Field**:
+
 - Specifies a fallback value when no input value arrives in the expected time period
 - Can be configured for both static and non-static inputs
 
@@ -87,10 +89,10 @@ There are three types of messages:
 ### Synchronization Messages (SYNC)
 These messages are sent to the workers by the orchestrator to synchronize the simulation process. Different synchronization messages exist for the several simulation phases:
 
-   1. **Initialization Messages (INIT)**: The orchestrator sends these messages to the Workers to initialize the Blocks with the necessary (static) inputs and configuration.
-   2. **Execution Messages (EXECUTE)** are sent to the Workers to start the execution of the Block's logic. Execution Messages are sent multiple times during the simulation process.
-   3. **Finalization Messages (FINALIZE)** are sent to the Workers to terminate the Block's execution.
-   4. **Shutdown Messages (SHUTDOWN)** are sent to the Workers to clean up resources.
+1. **Initialization Messages (INIT)**: The orchestrator sends these messages to the Workers to initialize the Blocks with the necessary (static) inputs and configuration.
+2. **Execution Messages (EXECUTE)** are sent to the Workers to start the execution of the Block's logic. Execution Messages are sent multiple times during the simulation process.
+3. **Finalization Messages (FINALIZE)** are sent to the Workers to terminate the Block's execution.
+4. **Shutdown Messages (SHUTDOWN)** are sent to the Workers to clean up resources.
 
 ### Value Messages (VALUE)
 They are used to transfer data between Blocks. They can contain the actual data that the Block needs to process or the results of the Block's execution.
@@ -98,14 +100,14 @@ They are used to transfer data between Blocks. They can contain the actual data 
 ### Notify Messages (NOTIFY)
 They are used to notify the orchestrator when a Block has finished the simulation step   and other Blocks about errors that occur during the execution of a Block. They contain information about the status of a Block and the Wrapper, too, when a Block ...
 
-   - has finished the INIT phase to indicate that it is ready for execution.
-   - has finished the EXECUTE phase to indicate that it is ready for the next step.
-   - has finished the FINALIZE phase to indicate that it is ready for shutdown.
-   - has finished the SHUTDOWN phase to indicate that it is ready for cleanup.
+- has finished the INIT phase to indicate that it is ready for execution.
+- has finished the EXECUTE phase to indicate that it is ready for the next step.
+- has finished the FINALIZE phase to indicate that it is ready for shutdown.
+- has finished the SHUTDOWN phase to indicate that it is ready for cleanup.
 
    or it provides information about the reason and position of an error and how to handle it
 
-   - when an error occurred during any phase of a Block.
+- when an error occurred during any phase of a Block.
 
 See also:
 
