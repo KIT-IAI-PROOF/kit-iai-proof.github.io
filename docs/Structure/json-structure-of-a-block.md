@@ -94,13 +94,14 @@ PROOF supports multiple synchronization strategies for controlling how Blocks ex
 The WAIT_FOR_SYNC strategy triggers model execution based on communication steps:
 - Blocks execute when explicitly triggered by the orchestrator during a communication step
 - Useful for time-step based simulations where all blocks advance together
-
-### ALL_VALUES Strategy (Version 1.3.0+)
+<!--
+- **ALL_VALUES Strategy (Version 1.3.0+):**
 The ALL_VALUES strategy triggers model execution when all required input values are available:
-- Blocks execute as soon as all required inputs have been provided
-- Enables more responsive and event-driven execution patterns
-- Useful for workflows where blocks can process inputs independently of simulation steps e.g. writing to file
-- Allows asynchronous data flow between blocks
+    - Blocks execute as soon as all required inputs have been provided
+    - Enables more responsive and event-driven execution patterns
+    - Useful for workflows where blocks can process inputs independently of simulation steps e.g. writing to file
+    - Allows asynchronous data flow between blocks
+-->
 
 ## Input Configuration
 

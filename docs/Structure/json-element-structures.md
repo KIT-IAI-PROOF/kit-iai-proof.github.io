@@ -62,8 +62,9 @@ Here is as an example the JSON structure for the PROOF *Workflow* *FileReader2Fi
 ```
 This JSON structure can be used to import the *Workflow* into a PROOF installation or export it for sharing with others. 
 It is assumed that the referenced blocks already exist in th e PROOF database when the workflow is imported. 
+<!--
 @TODO : Add link to 'import workflows'.
-
+-->
 
 ### Description of the JSON Fields
 

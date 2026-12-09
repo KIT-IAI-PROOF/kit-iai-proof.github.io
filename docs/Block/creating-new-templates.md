@@ -14,7 +14,7 @@ This can be done with the PROOF UI and the menu *config*:
 
 # Structure of a Template
 
-A *Template* consists of three main parts:
+A *Template* consists of the following parts:
 
 1. A *Program* entity that represents the physical simulation model as an executable file (such as a Python script, Java program, or MATLAB script) that contains the logic to be executed.
 
