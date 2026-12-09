@@ -111,8 +111,9 @@ Furthermore, the recipient of this documentation is an ordinary user, who likes 
 <!-- -->
 - PROOF Images
     - [Creating custom python images](CustomImages/custom-images.md)
-<br><br>
+<br>
 - Frequently Asked Questions [(FAQ)](faq.md)
+-  [Release notes](About/release-notes.md)
 
 ## Documentation for Developers  
 
