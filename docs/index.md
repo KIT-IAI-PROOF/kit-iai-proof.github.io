@@ -72,6 +72,7 @@ Furthermore, the recipient of this documentation is an ordinary user, who likes 
     - [Local Execution, Docker, and Kubernetes](#local-docker-kubernetes)
 -->
 - [Getting Started](GettingStarted/installation.md)
+    - [Tutorial](GettingStarted/tutorial.md)
 - [PROOF Overall Structure](Structure/proof-structure.md)
 - PROOF *Workflows*
     - [Workflow Structure](Workflow/proof-workflows.md)
