@@ -202,11 +202,11 @@ another *Block* (see the [ConfigFmuRunner](../GettingStarted/tutorial.md#configf
 
 1. **Copy your `.fmu` into the environment**, e.g. `proof-environment/data/userdata/fmus/adder.fmu`.
 2. **Choose how to run it**:
-   - Use **Single FMU Runner** and set `fmu_file_path` to the file and declare inputs/outputs directly, **or**
-   - Use **Config FMU Runner** and add an entry to `facility_param.json` (in `userdata`) with the required
+    - Use **Single FMU Runner** and set `fmu_file_path` to the file and declare inputs/outputs directly, **or**
+    - Use **Config FMU Runner** and add an entry to `facility_param.json` (in `userdata`) with the required
      `parameter_dict` / `input_dict` / `output_list` / `metadata.fmu_directory` keys, then set `fmu_name` to
      that entry, **or**
-   - Use (or create) a **dedicated FMU template** for exactly that FMU (see
+    - Use (or create) a **dedicated FMU template** for exactly that FMU (see
      [Dedicated FMU template](#dedicated-fmu-template)).
 3. **Ensure the variable names you use match the FMU's model variables** (the block looks them up in the FMU's
    model description; any unknown variable is skipped with a warning).

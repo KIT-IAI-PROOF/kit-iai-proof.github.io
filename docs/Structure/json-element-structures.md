@@ -73,21 +73,13 @@ It is assumed that the referenced blocks already exist in th e PROOF database wh
 - **description**: A brief description of the *Workflow's* functionality.
 - **communicationParadigm**: The communication paradigm used in the *Workflow* (e.g., STEPBASED).
 - **blocks**: An array of *Block* references included in the *Workflow*. Each entry contains:
-  - **localId**: A unique local identifier for the *Block* within the *Workflow*.
-  - **globalId**: The global identifier of the *Block*.
+    - **localId**: A unique local identifier for the *Block* within the *Workflow*.
+    - **globalId**: The global identifier of the *Block*.
 - **connections**: An array defining the connections between the referenced *Blocks*. Each connection includes:
-  - **inbound**: The localId of the source *Block* and port name. The port name must match the name of an output name of the source *Block*.
-  - **outbound**: The localId of the destination *Block* and port name. The port name must match the name of an input name of the target *Block*.
+    - **inbound**: The localId of the source *Block* and port name. The port name must match the name of an output name of the source *Block*.
+    - **outbound**: The localId of the destination *Block* and port name. The port name must match the name of an input name of the target *Block*.
 - **stepBasedConfig**: Configuration details specific to step-based communication, including start and end points, duration, and step size definitions.
 - **simulationStrategy**: The strategy used for simulation execution (e.g., WAIT_AND_CONTINUE).
-
-
-
-
-
-
-
-
 
 ## JSON structure of a Block
 
@@ -161,20 +153,20 @@ This JSON structure can be used to import the *Block* into a PROOF installation 
 - **communicationParadigm**: The communication paradigm used by the *Block* (e.g., STEPBASED).
 - **programId**: The identifier of the *Program* associated with the *Block*. This is an own JSON file.
 - **inputs**: An array of input definitions for the *Block*. Each input includes:
-  - **name**: The visible name of the input.
-  - **type**: The data type of the input (e.g., string, integer).
-  - **phase**: The phase during which the input is used (e.g., INIT, EXECUTE).
-  - **required**: A boolean indicating whether the input is required at startup.
-  - **modelVarname**: The variable name used in the model for this input. In most cases, it matches the name.
-  - **communicationType**: The type of communication for this input (e.g., STEPBASED_STATIC, STEPBASED).
-  - **metadata**: Additional metadata for the input (can be any structure or empty).
+    - **name**: The visible name of the input.
+    - **type**: The data type of the input (e.g., string, integer).
+    - **phase**: The phase during which the input is used (e.g., INIT, EXECUTE).
+    - **required**: A boolean indicating whether the input is required at startup.
+    - **modelVarname**: The variable name used in the model for this input. In most cases, it matches the name.
+    - **communicationType**: The type of communication for this input (e.g., STEPBASED_STATIC, STEPBASED).
+    - **metadata**: Additional metadata for the input (can be any structure or empty).
 - **outputs**: An array of output definitions for the *Block*. Each output includes:
-  - **name**: The visible name of the output.
-  - **type**: The data type of the output (e.g., string, integer).
-  - **phase**: The phase during which the output is produced (e.g., EXECUTE).
-  - **modelVarname**: The variable name used in the model for this output. In most cases, it matches the name.
-  - **communicationType**: The type of communication for this output (e.g., STEPBASED).
-  - **metadata**: Additional metadata for the output (can be any structure or empty).
+    - **name**: The visible name of the output.
+    - **type**: The data type of the output (e.g., string, integer).
+    - **phase**: The phase during which the output is produced (e.g., EXECUTE).
+    - **modelVarname**: The variable name used in the model for this output. In most cases, it matches the name.
+    - **communicationType**: The type of communication for this output (e.g., STEPBASED).
+    - **metadata**: Additional metadata for the output (can be any structure or empty).
 - **startParameters**: A section for any additional parameters needed at the start and run of the *Block* (can be empty).
 
 
@@ -184,6 +176,7 @@ This JSON structure can be used to import the *Block* into a PROOF installation 
 For the import and export of PROOF *Programs*, a JSON structure is used to define the *Program's* metadata, associated *Attachments*, and other configuration details. This structure allows for easy sharing and reuse of *Programs* across different PROOF installations.
 
 A *Program* JSON file typically includes the following key components:
+
 - **Program Metadata**: This section contains general information about the *Program*, such as its ID, label, description, etc.
 - **Attachments**: This section defines the *Attachments* associated with the *Program*, including the entry point file and any additional files required for execution.
 
@@ -216,12 +209,13 @@ This JSON structure can be used to import the *Program* into a PROOF installatio
 - **runtime**: The runtime environment for the *Program* (e.g., PYTHON, JAVA).
 - **entryPoint**: The identifier of the *Attachment* that serves as the entry point for the *Program* (i.e., the main executable file).
 - **attachments**: An array of *Attachment* definitions associated with the *Program*. Each attachment includes:
-  - **id**: The unique identifier of the *Attachment*.  
+    - **id**: The unique identifier of the *Attachment*.  
 
 ## JSON Structure of an Attachment
 
 For the import and export of PROOF *Attachments*, a JSON structure is used to define the *Attachment's* metadata and file information. This structure allows for easy sharing and reuse of *Attachments* across different PROOF installations.
 A *Attachment* JSON file typically includes the following key components:
+
 - **Attachment Metadata**: This section contains general information about the *Attachment*, such as its ID, label, description, etc.
 - **File Information**: This section defines the file associated with the *Attachment*, including its name and type.
 
