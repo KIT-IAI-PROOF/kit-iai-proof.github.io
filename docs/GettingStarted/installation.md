@@ -31,7 +31,7 @@ To install PROOF, move to the repository [proof-environment](https://github.com/
 ## Download the worker image (optional)
 Starting with version 1.1.0, PROOF automatically downloads missing Docker images when needed. However, you can optionally download the [proof-worker-python image](https://github.com/orgs/KIT-IAI-PROOF/packages/container/package/proof-worker-python) in advance to speed up the first execution:
 ```
-docker pull ghcr.io/kit-iai-proof/proof-worker-python:1.4.0
+docker pull ghcr.io/kit-iai-proof/proof-worker-python:1.4.1
 ```
 
 ### Where worker images are found
@@ -51,7 +51,7 @@ proof-worker-<environment>:<version>
 
 For example:
 
-- `proof-worker-python:1.4.0` — the current version of the base Python worker image
+- `proof-worker-python:1.4.1` — the current version of the base Python worker image
 - `proof-worker-java:1.4.0` — the current version of the base Java worker image
 
 Some worker images also ship packages that are **not required by every block** (e.g. `fmpy`, which is only needed for *FMU* blocks). These are provided as dedicated variants whose tag appends the respective package list to the version:
@@ -62,9 +62,9 @@ proof-worker-<environment>:<version>-<package-list>
 
 For example:
 
-- `proof-worker-python:1.4.0-fmpy` — the Python worker image including the additional `fmpy` package
+- `proof-worker-python:1.4.1-fmpy` — the Python worker image including the additional `fmpy` package
 
-The registry additionally maintains `latest` / `latest-<package-list>` tags that always point to the most recent release, e.g. `proof-worker-python:latest` and `proof-worker-python:latest-fmpy`. For reproducible results you should prefer a concrete version tag (such as `1.4.0`) over `latest`.
+The registry additionally maintains `latest` / `latest-<package-list>` tags that always point to the most recent release, e.g. `proof-worker-python:latest` and `proof-worker-python:latest-fmpy`. For reproducible results you should prefer a concrete version tag (such as `1.4.1`) over `latest`.
 
 ## Start PROOF
 To start PROOF, navigate to proof-environment and start PROOF using the provided startPROOF scripts:  

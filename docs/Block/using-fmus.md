@@ -27,13 +27,13 @@ FMU library. A wrapper (`BaseFmuRunner`) is responsible for:
 
 FMU *Blocks* require a worker image that includes the `fmpy` package. Use a `-fmpy` image variant, for example:
 
-- `ghcr.io/kit-iai-proof/proof-worker-python:1.4.0-fmpy`
+- `ghcr.io/kit-iai-proof/proof-worker-python:1.4.1-fmpy`
 
 Some FMUs additionally depend on system libraries that are not part of the standard worker image. For example,
 EnergyPlus-based FMUs require `libx11`. For such cases a variant that bundles the extra system libraries is
 provided:
 
-- `ghcr.io/kit-iai-proof/proof-worker-python:1.4.0-fmpy-libx11`
+- `ghcr.io/kit-iai-proof/proof-worker-python:1.4.1-fmpy-libx11`
 
 All published `proof-worker-python` images and their available versions (tags) can be browsed on the GitHub
 Container Registry: <https://github.com/orgs/KIT-IAI-PROOF/packages/container/package/proof-worker-python>.
@@ -89,7 +89,7 @@ except that it drops `fmu_input_list` and `fmu_input_values` (it runs the FMU wi
 
 | Input | Type | Required | Description |
 |-------|------|----------|-------------|
-| `fmu_file_path` | `STRING` | yes | Path to the `.fmu` file, e.g. `fmus/adder.fmu` |
+| `fmu_file_path` | `FILE_NAME` | yes | Path to the `.fmu` file, e.g. `fmus/adder.fmu` |
 | `fmu_parameter_dict` | `STRING` | no | Static parameter dictionary, e.g. `{"x": 0, "y": 1}` |
 | `fmu_input_list` | `STRING` | yes | Streaming input variables: a list `["x", "y"]` or a dict with start values `{"x": 0, "y": 1}` |
 | `fmu_output_list` | `STRING` | no | Output variables, e.g. `["sum"]`. If omitted, no per-variable attributes are published. |
@@ -168,7 +168,7 @@ building component, for example the **3. Building FMU** template exposes the *Bu
 
 | Block input | Type | Phase | Description |
 |-------------|------|-------|-------------|
-| `fmu_file_path` | `STRING` | INIT | Path to the FMU file (default `Building.fmu`) |
+| `fmu_file_path` | `FILE_NAME` | INIT | Path to the FMU file (default `Building.fmu`) |
 | `initial_indoor_temp` | `FLOAT` | INIT | Initial indoor temperature in °C |
 | `p_hvac` | `FLOAT` | EXECUTE | HVAC power |
 | `outdoor_temp` | `FLOAT` | EXECUTE | Outdoor temperature in °C |
@@ -220,7 +220,7 @@ another *Block* (see the [ConfigFmuRunner](../GettingStarted/tutorial.md#configf
 ## Troubleshooting
 
 - **`ModuleNotFoundError: No module named 'fmpy'`** — the block is running in a worker image without `fmpy`.
-  Use a `-fmpy` image variant such as `ghcr.io/kit-iai-proof/proof-worker-python:1.4.0-fmpy`.
+  Use a `-fmpy` image variant such as `ghcr.io/kit-iai-proof/proof-worker-python:1.4.1-fmpy`.
 - **`FMU name '<name>' not found in configuration file`** — the `fmu_name` doesn't match a key in
   `facility_param.json`. Check casing and that the config file is found in `userdata`.
 - **`Please provide the fmu file path ... is not a file`** — `fmu_file_path` / `metadata.fmu_directory` is wrong

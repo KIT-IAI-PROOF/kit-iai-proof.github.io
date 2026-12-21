@@ -1,5 +1,23 @@
 # Release Notes
 
+## Version 1.4.4
+
+### New Features
+- **Frontend Keycloak Configuration**: Keycloak authentication and OIDC parameters can be configured via environment variables
+- **Execution Creation**: Executions can be created and 
+started later, execution label shown in the header
+- **Data Export and Visualization**: 
+  - Connection and input/output values can be exported as CSV with selectable delimiter, 
+  - line diagram for float types on connections and handles
+- **File Browse Buttons**: Browse buttons added to file name inputs
+
+### Bug Fixes & Improvements
+- **FMU File Path Type**: `fmu_file_path` in the FMU templates (`1_DataFeederFmu`, `2_StaticGeneratorFmu`, `3_BuildingFmu`, `4_ControllerFmu`, `SingleFmuRunner`, `SingleFmuRunner_no-input`) changed from `STRING` to `FILE_NAME`
+- **Worker Images**: `proof-worker-python` updated to 1.4.1 (and 1.4.1-fmpy) in all workflows and templates
+- **Date Display**: Date-time reformatted in the monitoring view
+
+---
+
 ## Version 1.4.3
 
 ### New Features

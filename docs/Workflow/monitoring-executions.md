@@ -6,7 +6,7 @@ The Execution Monitoring is the main interface to run, execute, and stop executi
 This interface allows you to monitor the status of executions, including their execution status, logs, and other relevant information.
 ![Monitoring](../Images/workflow/2026-04-30_workflow_monitoring.png)
 
-By clicking "START WORKFLOW" the a dropdown list with all available workflows appears. After a workflow is selected in the dropdown list, it can be executed by clicking on the "EXECUTE" button in the top right corner of the Execution Monitoring interface.
+By clicking "START WORKFLOW" the a dropdown list with all available workflows appears. After a workflow is selected in the dropdown list, it can be executed by clicking on the "EXECUTE" button in the top right corner of the Execution Monitoring interface. Clicking "CREATE" next to it creates the execution without starting it, so it can be started later.
 
 ### 2. **Execution Progress Tracking**
 During execution, PROOF provides real-time progress tracking:
@@ -31,6 +31,8 @@ During an execution, PROOF visualizes how data flows between the *Blocks* of a *
     - **Input**: See the data values received in this input.
 - **Basic Data-Flow Visualization**: A basic representation of the data flow direction and activity between connected *Blocks*.
     - Highlights the active path of data exchange during execution.
+- **Line Diagram**: Float-type values of connections and handles are shown as line diagrams.
+- **CSV Export**: Connection and input/output values can be exported as CSV files with a selectable separator.
 
 #### 2.3 **Log Window Improvements**
 By clicking on the respective blocks the log view for these blocks can be accessed.

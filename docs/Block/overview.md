@@ -62,6 +62,7 @@ PROOF supports a variety of data types for inputs and outputs:
 - **File Types** (Version 1.3.0+): FILE_NAME
     - FILE_NAME type supports file parameter handling
     - Enables workflows to work with file references and paths
+    - In the template editor, FILE_NAME inputs provide a *Browse...* button to select a custom file from the host machine
 
 ### Input Configuration Fields (Version 1.3.0+)
 
