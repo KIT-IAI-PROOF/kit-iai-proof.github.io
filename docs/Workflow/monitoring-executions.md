@@ -21,7 +21,7 @@ The Block Status Monitoring Service provides real-time visualization of individu
 - **Real-time Block Status Updates**: Monitor individual block states and communication points
 - **Block-specific Logs**: Monitor the logs of individual blocks in real-time
 - **Status Indicators**: Visual indicators showing each block's current state (INIT, EXECUTE, FINALIZE, SHUTDOWN)
-- **Log Storage**: Model logs are automatically saved in `proof-environment/data/executions/` organized by execution ID as specified in the docker-compose file
+- **Log Storage**: Model logs are automatically saved in [`proof-environment/data/executions/`](../GettingStarted/installation.md#data-exchange) organized by execution ID as specified in the docker-compose file
 #### 2.2 **Data-Flow Visualization**
 During an execution, PROOF visualizes how data flows between the *Blocks* of a *Workflow*. This also allows you to inspect all ports of a *Block* independently of the connection layout.
 

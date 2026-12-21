@@ -6,13 +6,13 @@
 PROOF uses *Notify Messages* to communicate errors. When an error occurs, the orchestrator receives notification about the error location and reason. Check the monitoring panel and logs for error details.
 
 ### Where do I place files for my workflows to access?
-Place your files in the `proof-environment/data/userdata/` directory. Files in this directory can be accessed by workflow blocks such as *FileReader*.
+Place your files in the [`proof-environment/data/userdata/`](GettingStarted/installation.md#data-exchange) directory. Files in this directory can be accessed by workflow blocks such as *FileReader*.
 
 **Data Directory Structure:**
 
-- `userdata/` - User-managed files for workflow blocks
-- `attachments/` - Workflow attachments organized by attachment ID
-- `executions/` - Model file logs organized by execution ID (as specified in docker-compose)
+- [`userdata/`](GettingStarted/installation.md#data-exchange) - User-managed files for workflow blocks
+- [`attachments/`](GettingStarted/installation.md#data-exchange) - Workflow attachments organized by attachment ID
+- [`executions/`](GettingStarted/installation.md#data-exchange) - Model file logs organized by execution ID (as specified in docker-compose)
 
 ### How can I export workflow executions?
 - **Export**: All users can export their workflow executions as ZIP files from the monitoring interface. The export includes all configurations, inputs, and attachments.
@@ -64,7 +64,7 @@ Blocks can only connect if their inputs and outputs are compatible (same data ty
 ### Where can I find logs?
 Logs are available in the *Monitoring* panel of the PROOF UI. Select a workflow execution or blocks to view its logs and status information.
 
-Model log files are stored in the file system at `proof-environment/data/executions/[execution-id]/` for offline analysis and troubleshooting.
+Model log files are stored in the file system at [`proof-environment/data/executions/[execution-id]/`](GettingStarted/installation.md#data-exchange) for offline analysis and troubleshooting.
 
 **Accessing logs via Docker (advanced):**
 You can also access container logs directly using Docker commands:

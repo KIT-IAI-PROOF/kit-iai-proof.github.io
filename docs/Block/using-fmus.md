@@ -76,7 +76,7 @@ In every case the block ultimately exports a JSON and a CSV result string, which
 
 FMU *Blocks* look for the file references (the config file, the `.fmu` file, license files) in this order:
 
-1. **[recommended]** Inside the **`userdata`** directory of your PROOF environment (e.g. `proof-environment/userdata/fmus/adder.fmu`),
+1. **[recommended]** Inside the **[`userdata`](../GettingStarted/installation.md#data-exchange)** directory of your PROOF environment (e.g. `proof-environment/userdata/fmus/adder.fmu`),
 2. As a fallback inside the **`Attachment/<attachment-id>`** folder where the model file is located.
 
 ---
@@ -145,7 +145,7 @@ Field semantics:
 - **`input_dict`** — the streaming input variables: a list of variable names (`["input_1", "input_2"]`) or,
   to also provide start values, a dict like `{"input_1": 0, "input_2": 0}`.
 - **`output_list`** — the output variables to record, e.g. `["sum"]`.
-- **`metadata.fmu_directory`** — path to the `.fmu` file (relative to `userdata`/`Attachment`).
+- **`metadata.fmu_directory`** — path to the `.fmu` file (relative to [`userdata`](../GettingStarted/installation.md#data-exchange)/`Attachment`).
 - **`metadata.fmu_step_size`** *(optional)* — per-FMU step size; overrides the block default of `15`.
 - **`metadata.License`** *(optional)* — path to a license file required by commercial FMUs.
 
@@ -200,10 +200,10 @@ another *Block* (see the [ConfigFmuRunner](../GettingStarted/tutorial.md#configf
 
 ## Bringing your own FMU
 
-1. **Copy your `.fmu` into the environment**, e.g. `proof-environment/data/userdata/fmus/adder.fmu`.
+1. **Copy your `.fmu` into the [`userdata` folder](../GettingStarted/installation.md#data-exchange)**, e.g. `proof-environment/data/userdata/fmus/adder.fmu`.
 2. **Choose how to run it**:
     - Use **Single FMU Runner** and set `fmu_file_path` to the file and declare inputs/outputs directly, **or**
-    - Use **Config FMU Runner** and add an entry to `facility_param.json` (in `userdata`) with the required
+    - Use **Config FMU Runner** and add an entry to `facility_param.json` (in [`userdata`](../GettingStarted/installation.md#data-exchange)) with the required
      `parameter_dict` / `input_dict` / `output_list` / `metadata.fmu_directory` keys, then set `fmu_name` to
      that entry, **or**
     - Use (or create) a **dedicated FMU template** for exactly that FMU (see
@@ -222,9 +222,9 @@ another *Block* (see the [ConfigFmuRunner](../GettingStarted/tutorial.md#configf
 - **`ModuleNotFoundError: No module named 'fmpy'`** — the block is running in a worker image without `fmpy`.
   Use a `-fmpy` image variant such as `ghcr.io/kit-iai-proof/proof-worker-python:1.4.1-fmpy`.
 - **`FMU name '<name>' not found in configuration file`** — the `fmu_name` doesn't match a key in
-  `facility_param.json`. Check casing and that the config file is found in `userdata`.
+  `facility_param.json`. Check casing and that the config file is found in [`userdata`](../GettingStarted/installation.md#data-exchange).
 - **`Please provide the fmu file path ... is not a file`** — `fmu_file_path` / `metadata.fmu_directory` is wrong
-  or the file isn't in `userdata`/`Attachment`/`<attachment-id>`.
+  or the file isn't in [`userdata`](../GettingStarted/installation.md#data-exchange)/`Attachment`/`<attachment-id>`.
 - **Unknown variables skipped** — the model variable name in `input_dict`/`output_list` doesn't match the FMU.
   Inspect the FMU's `modelDescription.xml` for the correct variable names.
 - **Executions that take long per step** (e.g. complex FMU models) may time out — increase the block's

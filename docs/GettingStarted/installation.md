@@ -111,6 +111,26 @@ In case it is unclear why rabbitmq requires multiple ports, see the rabbitmq doc
 
 ## Data exchange
 Data exchange with PROOF works via the `proof-environment/data` folder structure:
+```
+.
+├── attachments
+│   ├── id_attachment_1_DataFeeder
+│   │   └── 1_DataFeeder.py
+│   ├── ...
+│   └── id_attachment_file_reader_python
+│       └── file_reader.py
+├── templates
+│   ├── 1_DataFeederFmu.json
+│   ├── ...
+│   └── TSSWriter4Vals.json
+├── userdata
+│   ├── input.txt
+│   ├── ...
+└── workflows
+    ├── demo_config-fmu.json
+    ├── ...
+    └── FMU-Workflows_Setup.md
+```
 
 - **`userdata/`**: Directory for user-managed files that can be accessed by workflow blocks (e.g., *FileReader* block)
 - **`attachments/`**: Directory for workflow-specific attachments and configuration files

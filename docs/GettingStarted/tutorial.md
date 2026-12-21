@@ -17,10 +17,10 @@ The **FileReader-to-FileWriter** workflow is the perfect starting point to verif
 
 1. Start the *FileReader-to-FileWriter* workflow in PROOF
 2. Configure the FileReader block:
-    - Set the input file to `input.txt` (this file is already available in the `userdata` folder)
+    - Set the input file to `input.txt` (this file is already available in the [`userdata` folder](installation.md#data-exchange))
 3. Configure the FileWriter block:
     - Set the output file to a custom name, for example `output.txt`
-    - The output file will be automatically stored in the `userdata` directory
+    - The output file will be automatically stored in the [`userdata` directory](installation.md#data-exchange)
 4. Run the workflow and monitor execution until the status shows **SHUT_DOWN**
 5. Verify the results by checking that `output.txt` contains the same content as `input.txt`:
 ```bash
@@ -110,11 +110,11 @@ The **ConfigFmuRunner** workflow demonstrates how to use a pre-configured FMU th
 > `output_list`) is described in [Using FMUs in PROOF → The configuration file format](../Block/using-fmus.md#the-configuration-file-format).
 
 1. **Config FMU Runner block:** This block manages the FMU execution
-    - `fmu_name`: Enter `Adder` (this must match the name defined in your *facility_param.json* located in `userdata`)
+    - `fmu_name`: Enter `Adder` (this must match the name defined in your *facility_param.json* located in [`userdata`](installation.md#data-exchange))
 2. **CSV Column Selector block:**
     - `column_name`: Enter `sum` (selects which output column to extract)
 3. **File Reader - Python block:**
-    - `file_name`: Enter `adder_input.txt` (contains the input data for the FMU, already present in `userdata` directory)
+    - `file_name`: Enter `adder_input.txt` (contains the input data for the FMU, already present in the [`userdata` directory](installation.md#data-exchange))
 4. **File Writer - Extracted block** (for processed results):
     - `file_name`: Enter a custom output filename
     - `additional_CRLF` (optional): Set to `true` to ensure the result of every step is written into a new line
@@ -148,7 +148,7 @@ The **SingleFmuRunner** workflow provides more control over FMU execution. Inste
 2. **CSV Column Selector block:**
     - `column_name`: Enter `sum` (selects which output column to extract)
 3. **File Reader - Python block:**
-    - `file_name`: Enter `adder_input.txt` (contains the input data for the FMU, already present in `userdata` directory)
+    - `file_name`: Enter `adder_input.txt` (contains the input data for the FMU, already present in the [`userdata` directory](installation.md#data-exchange))
 4. **File Writer - Extracted block:** (for processed results):
     - `file_name`: Enter your custom output filename
     - `additional_CRLF` (optional): Set to `true` to ensure the result of every step is written into a new line
