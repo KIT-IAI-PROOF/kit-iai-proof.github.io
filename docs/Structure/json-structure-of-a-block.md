@@ -88,7 +88,7 @@ This JSON structure can be used to import the *Block* into a PROOF installation 
 
 ## Synchronization Strategies
 
-PROOF supports multiple synchronization strategies for controlling how Blocks execute:
+PROOF supports the following synchronization strategy for controlling how Blocks execute:
 
 - **WAIT_FOR_SYNC Strategy (Default):**
 The WAIT_FOR_SYNC strategy triggers model execution based on communication steps:
