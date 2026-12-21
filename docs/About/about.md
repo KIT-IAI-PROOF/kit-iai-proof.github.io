@@ -2,11 +2,13 @@
 
 **PROOF** (PROcess Orchestration Framework) is an open-source containerized co-simulation and scientific workflow orchestration framework developed at the Institute for Automation and Applied Informatics (IAI) of the Karlsruhe Institute of Technology (KIT). 
 
-It allows users to create, orchestrate, and monitor complex simulation workflows without being forced to program/code. A containerized approach ensures platform-independent usability across Linux, Windows, and macOS.
+It allows users to create, orchestrate, and monitor complex simulation workflows without requiring programming. A containerized approach ensures platform-independent usability across Linux, Windows, and macOS.
 
 ## References
 
 PROOF was introduced to the community with the paper *"Introducing PROOF - A PROcess Orchestration Framework for the Automation of Computational Scientific Workflows and Co-Simulations"* (Liu, J.; Chlosta, M.; Schaber, N.; Sidler, J.; Lutz, R.; Schlachter, T.; Hagenmeyer, V., 2023). The framework is continuously extended in the context of energy systems modeling and co-simulation research.
+
+At the OSMSES conference 2026 in Karlsruhe, PROOF was published as open-source software.
 
 A list of all references can be found on the [project page](https://www.iai.kit.edu/english/1266_5750.php#publications:~:text=Publications) 
 
@@ -18,15 +20,9 @@ A list of all references can be found on the [project page](https://www.iai.kit.
 
 ## License
 
-PROOF is published under the license of KIT (Karlsruhe Institute of Technology) and the **MIT License**.
+PROOF is published under the **MIT License**.
 
-For all details, please refer to the [LICENSE](https://github.com/KIT-IAI-PROOF/proof/blob/main/LICENSE) file.
-
-MIT License
-
-Copyright (c) 2025-2026 Karlsruhe Institute of Technology (KIT), Institute for Automation and Applied Informatics (IAI)
-
-Authors: Jianlei Liu, Richard Lutz, Jannik Sidler, Michael Maier, Jakob Geiges, Xuanhao Mu
+For details, please refer to the [LICENSE](https://github.com/KIT-IAI-PROOF/proof-environment/blob/main/LICENSE) file.
 
 ## The PROOF Team
 
