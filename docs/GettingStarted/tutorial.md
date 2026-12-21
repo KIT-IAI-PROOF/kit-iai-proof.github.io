@@ -17,12 +17,12 @@ The **FileReader-to-FileWriter** workflow is the perfect starting point to verif
 
 1. Start the *FileReader-to-FileWriter* workflow in PROOF
 2. Configure the FileReader block:
-    - Set the input file to `input.txt` (this file is already available in the [`userdata` folder](installation.md#data-exchange))
+    - Set the input file to `input.txt` (this file is already available in the [`userdata` folder](installation.md#data-exchange)). If another file should be used, simply select another file or use the "Browse..." functionality.
 3. Configure the FileWriter block:
     - Set the output file to a custom name, for example `output.txt`
     - The output file will be automatically stored in the [`userdata` directory](installation.md#data-exchange)
 4. Run the workflow and monitor execution until the status shows **SHUT_DOWN**
-5. Verify the results by checking that `output.txt` contains the same content as `input.txt`:
+5. Verify the results by checking that `output.txt` contains the same content as `input.txt`, eventually enriched by a timestamp and the communication points (optional configuration of the writer):
 ```bash
 cd proof-environment/data/userdata
 cat output.txt
