@@ -122,7 +122,7 @@ Data exchange with PROOF works via the `proof-environment/data` folder structure
 ├── templates
 │   ├── 1_DataFeederFmu.json
 │   ├── ...
-│   └── TSSWriter4Vals.json
+│   └── FileReader_python.json
 ├── userdata
 │   ├── input.txt
 │   ├── ...
