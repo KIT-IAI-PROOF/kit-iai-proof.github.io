@@ -39,12 +39,12 @@ Support for MATLAB and other languages is planned for future releases.
 2. **Prepare Attachments**: Gather all dependencies and supporting files
 3. **Test Independently**: Ensure the program works correctly outside of PROOF
 4. **Create Program in PROOF UI**:
-   - Navigate to the *Config* menu
-   - Click on the *Programs* button
-   - Click the "**+ ADD**" button to create a new *Program*
-   - Fill in the required fields: ID, label, description
-   - Select and attach the previously created *Attachments*
-   - Specify which *Attachment* is the entry point (the main executable)
-   - Save the *Program*
+    - Navigate to the *Config* menu
+    - Click on the *Programs* button
+    - Click the "**+ ADD**" button to create a new *Program*
+    - Fill in the required fields: ID, label, description
+    - Select and attach the previously created *Attachments*
+    - Specify which *Attachment* is the entry point (the main executable)
+    - Save the *Program*
 
 After creating a Program, you can create Block Templates that use this program. See [Creating new Block Templates](../Block/creating-new-templates.md) for more details.

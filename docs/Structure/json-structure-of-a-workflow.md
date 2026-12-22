@@ -62,8 +62,9 @@ Here is as an example the JSON structure for the PROOF *Workflow* *FileReader2Fi
 ```
 This JSON structure can be used to import the *Workflow* into a PROOF installation or export it for sharing with others. 
 It is assumed that the referenced blocks already exist in th e PROOF database when the workflow is imported. 
+<!--
 @TODO : Add link to 'import workflows'.
-
+-->
 
 ## Description of the JSON Fields
 
@@ -72,17 +73,17 @@ It is assumed that the referenced blocks already exist in th e PROOF database wh
 - **description**: A brief description of the *Workflow's* functionality.
 - **communicationParadigm**: The communication paradigm used in the *Workflow* (e.g., STEPBASED).
 - **blocks**: An array of *Block* references included in the *Workflow*. Each entry contains:
-  - **localId**: A unique local identifier for the *Block* within the *Workflow*.
-  - **globalId**: The global identifier of the *Block*.
+    - **localId**: A unique local identifier for the *Block* within the *Workflow*.
+    - **globalId**: The global identifier of the *Block*.
 - **connections**: An array defining the connections between the referenced *Blocks*. Each connection includes:
-  - **inbound**: The localId of the source *Block* and port name. The port name must match the name of an output name of the source *Block*.
-  - **outbound**: The localId of the destination *Block* and port name. The port name must match the name of an input name of the target *Block*.
+    - **inbound**: The localId of the source *Block* and port name. The port name must match the name of an output name of the source *Block*.
+    - **outbound**: The localId of the destination *Block* and port name. The port name must match the name of an input name of the target *Block*.
 - **stepBasedConfig**: Configuration details specific to step-based communication, including start and end points, duration, and step size definitions.
-  - **startPoint**: The communication point at which the simulation starts.
-  - **endPoint**: The communication point at which the simulation ends.
-  - **duration**: The time between two simulation status checks in milliseconds.
-  - **workerTimeout**: The *Worker Timeout* in seconds, i.e., how long the orchestrator waits for notify messages from all workers before finalizing and shutting down the *Workflow* (see [Workflow Timeouts](../UI/creating-workflows.md#worker-timeout-workertimeout)).
-  - **inputTimeout**: The *Input Timeout* in seconds, i.e., how long a worker waits at most for a required input value before using its `defaultValue` or aborting the step with a timeout (see [Workflow Timeouts](../UI/creating-workflows.md#input-timeout-inputtimeout)).
-  - **stepSizeDefinitions**: Step size definitions for individual *Blocks* of the *Workflow*.
+    - **startPoint**: The communication point at which the simulation starts.
+    - **endPoint**: The communication point at which the simulation ends.
+    - **duration**: The time between two simulation status checks in milliseconds.
+    - **workerTimeout**: The *Worker Timeout* in seconds, i.e., how long the orchestrator waits for notify messages from all workers before finalizing and shutting down the *Workflow* (see [Workflow Timeouts](../UI/creating-workflows.md#worker-timeout-workertimeout)).
+    - **inputTimeout**: The *Input Timeout* in seconds, i.e., how long a worker waits at most for a required input value before using its `defaultValue` or aborting the step with a timeout (see [Workflow Timeouts](../UI/creating-workflows.md#input-timeout-inputtimeout)).
+    - **stepSizeDefinitions**: Step size definitions for individual *Blocks* of the *Workflow*.
 - **simulationStrategy**: The strategy used for simulation execution (e.g., WAIT_AND_CONTINUE).
 

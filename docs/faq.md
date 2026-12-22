@@ -6,13 +6,13 @@
 PROOF uses *Notify Messages* to communicate errors. When an error occurs, the orchestrator receives notification about the error location and reason. Check the monitoring panel and logs for error details.
 
 ### Where do I place files for my workflows to access?
-Place your files in the `proof-environment/data/userdata/` directory. Files in this directory can be accessed by workflow blocks such as *FileReader*.
+Place your files in the [`proof-environment/data/userdata/`](GettingStarted/installation.md#data-exchange) directory. Files in this directory can be accessed by workflow blocks such as *FileReader*.
 
 **Data Directory Structure:**
 
-- `userdata/` - User-managed files for workflow blocks
-- `attachments/` - Workflow attachments organized by attachment ID
-- `executions/` - Model file logs organized by execution ID (as specified in docker-compose)
+- [`userdata/`](GettingStarted/installation.md#data-exchange) - User-managed files for workflow blocks
+- [`attachments/`](GettingStarted/installation.md#data-exchange) - Workflow attachments organized by attachment ID
+- [`executions/`](GettingStarted/installation.md#data-exchange) - Model file logs organized by execution ID (as specified in docker-compose)
 
 ### How can I export workflow executions?
 - **Export**: All users can export their workflow executions as ZIP files from the monitoring interface. The export includes all configurations, inputs, and attachments.
@@ -31,9 +31,9 @@ Yes, PROOF generally supports feedback loops in simulations. While the technical
 ### Which Docker images can be used in Block Templates?
 Block Templates typically use the PROOF worker images from the GitHub Container Registry:
 
-- **Python workers**: `ghcr.io/kit-iai-proof/proof-worker-python:1.4.0`
+- **Python workers**: `ghcr.io/kit-iai-proof/proof-worker-python:1.4.1`
 - **Java workers**: `ghcr.io/kit-iai-proof/proof-worker-java:1.4.0`
-- **Workers with additional packages**: Images with a `<version>-<package-list>` tag contain packages that are not required by every block, e.g. `ghcr.io/kit-iai-proof/proof-worker-python:1.4.0-fmpy` for *FMU* blocks
+- **Workers with additional packages**: Images with a `<version>-<package-list>` tag contain packages that are not required by every block, e.g. `ghcr.io/kit-iai-proof/proof-worker-python:1.4.1-fmpy` for *FMU* blocks
 - **Custom workers**: You can create custom Docker images based on the PROOF worker images
 
 When creating a Block Template, specify the container image in the `containerImage` field. PROOF will automatically download the image if it's not already available locally (v1.1.0+).
@@ -64,7 +64,7 @@ Blocks can only connect if their inputs and outputs are compatible (same data ty
 ### Where can I find logs?
 Logs are available in the *Monitoring* panel of the PROOF UI. Select a workflow execution or blocks to view its logs and status information.
 
-Model log files are stored in the file system at `proof-environment/data/executions/[execution-id]/` for offline analysis and troubleshooting.
+Model log files are stored in the file system at [`proof-environment/data/executions/[execution-id]/`](GettingStarted/installation.md#data-exchange) for offline analysis and troubleshooting.
 
 **Accessing logs via Docker (advanced):**
 You can also access container logs directly using Docker commands:
